@@ -134,8 +134,8 @@ jobs:
       - name: Check out latest UniXNU-sheng
         uses: actions/checkout@v4
         with:
-          repository: UniXNU/UniXNU-sheng
-          ref: v1.0.0
+          repository: pangziqiang/UniXNU-sheng
+          ref: ci/loc328-dp332
           path: device
           submodules: recursive
       - uses: actions/checkout@v4
