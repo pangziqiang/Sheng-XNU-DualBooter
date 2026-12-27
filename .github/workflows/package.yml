@@ -1,5 +1,6 @@
 name: package-dualboot
 # Adapted from UniXNU/UniXNU-sheng .github/workflows/package.yml
+# v1.0.0 stable build: UniXNU-sheng=v1.0.0, UniXNU=24d4779e, NativeMetal=7b8620cb, uefi-sheng=f8cd5789
 # (2026-12-23 main, commit 7ef60815836d540da312697b89712956094d2a77) with a
 # user-selected macOS unixnu partition size and DualBooter combined images.
 # macos_partition_gib must be an integer >= 64 GiB; default is 128 GiB.
@@ -92,8 +93,8 @@ jobs:
               echo "main"
             fi
           }
-          UNIXNU_REF=$(resolve_ref "UniXNU/UniXNU" "$INPUT_UNIXNU_REF")
-          NATIVEMETAL_REF=$(resolve_ref "UniXNU/NativeMetal" "")
+          UNIXNU_REF="${INPUT_UNIXNU_REF:-24d4779e28a6536f18d42bdcb1ea5ce8f5a09009}"
+          NATIVEMETAL_REF="7b8620cbd28a257d87d67d1ce3298dd4ad7f8911"
           EFFECTIVE_PAGE="$PAGE_INPUT"
           case "$OS_INPUT" in
             macos)
@@ -134,7 +135,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: UniXNU/UniXNU-sheng
-          ref: main
+          ref: v1.0.0
           path: device
           submodules: recursive
       - uses: actions/checkout@v4
