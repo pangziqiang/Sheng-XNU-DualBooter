@@ -67,7 +67,7 @@ concurrency:
 
 jobs:
   package:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 360
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -173,16 +173,6 @@ jobs:
             args+=(--data-gib "$INPUT_DATA_GIB")
           fi
           python3 tools/patch_unixnu_sheng.py "${args[@]}"
-          python3 - <<'PY'
-          import pathlib
-          p = pathlib.Path('device/board.toml')
-          t = p.read_text()
-          old = '"data-persist=2", "backlight=1"'
-          if t.count(old) != 1:
-              raise SystemExit(f'data-reset anchor count={t.count(old)}')
-          p.write_text(t.replace(old, '"data-persist=2", "data-reset=1", "backlight=1"'))
-          print('injected data-reset=1 into macOS kernel_args')
-          PY
 
       - name: select Xcode
         run: |
@@ -288,7 +278,7 @@ jobs:
           path: |
             ${{ steps.refs.outputs.work_dir }}/runtime/data.dbr
             ${{ steps.refs.outputs.work_dir }}/runtime/inputs.json
-          key: ${{ steps.seed-key.outputs.key }}-${{ inputs.os }}-${{ steps.refs.outputs.effective_page }}-${{ steps.dualpatches.outputs.partition_gib }}gi-${{ steps.dualpatches.outputs.data_gib }}d-wipseed
+          key: ${{ steps.seed-key.outputs.key }}-${{ inputs.os }}-${{ steps.refs.outputs.effective_page }}-${{ steps.dualpatches.outputs.partition_gib }}gi-${{ steps.dualpatches.outputs.data_gib }}d
 
       - name: prepare preserved Data seed
         if: steps.refs.outputs.uses_seed == 'true'
@@ -354,7 +344,7 @@ jobs:
           path: |
             ${{ steps.refs.outputs.work_dir }}/runtime/data.dbr
             ${{ steps.refs.outputs.work_dir }}/runtime/inputs.json
-          key: ${{ steps.seed-key.outputs.key }}-${{ inputs.os }}-${{ steps.refs.outputs.effective_page }}-${{ steps.dualpatches.outputs.partition_gib }}gi-${{ steps.dualpatches.outputs.data_gib }}d-wipseed
+          key: ${{ steps.seed-key.outputs.key }}-${{ inputs.os }}-${{ steps.refs.outputs.effective_page }}-${{ steps.dualpatches.outputs.partition_gib }}gi-${{ steps.dualpatches.outputs.data_gib }}d
 
       - name: installation seed backup
         if: always() && steps.refs.outputs.uses_seed == 'true' && hashFiles(format('{0}/runtime/data.dbr', steps.refs.outputs.work_dir)) != ''
