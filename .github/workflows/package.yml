@@ -135,7 +135,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: pangziqiang/UniXNU-sheng
-          ref: ci/loc328-dp332
+          ref: ci/loc328-dp332-l296
           path: device
           submodules: recursive
       - uses: actions/checkout@v4
